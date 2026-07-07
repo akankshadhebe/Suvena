@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Cart — Suvéna</title>
+<meta name="description" content="Review your Suvéna gift selection and send your order over WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ivory:#FBF5EA;
+    --ivory-deep:#F3E9D8;
+    --gold:#B08D57;
+    --gold-light:#D9BD8B;
+    --gold-deep:#8C6C3F;
+    --burgundy:#6E2C3A;
+    --sage:#5F6E4F;
+    --sage-light:#8AA07A;
+    --blush:#EACBCB;
+    --ink:#332B24;
+    --ink-soft:#5A4F44;
+    --shadow: 0 12px 30px rgba(110, 87, 58, 0.14);
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;background:var(--ivory);color:var(--ink);
+    font-family:'Lora', serif;line-height:1.6;min-height:100vh;
+  }
+  h1,h2,h3{font-family:'Cormorant Garamond', serif;font-weight:600;color:var(--burgundy);margin:0;}
+  a{color:inherit;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:920px;margin:0 auto;padding:0 24px;}
+
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(251,245,234,0.92);backdrop-filter:blur(6px);
+    border-bottom:1px solid rgba(176,141,87,0.25);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;max-width:1120px;margin:0 auto;}
+  .brand img{height:52px;width:auto;}
+  .back-link{
+    font-family:'Lora',serif;font-size:0.85rem;text-decoration:none;color:var(--burgundy);
+    display:flex;align-items:center;gap:6px;
+  }
+  .back-link:hover{color:var(--gold-deep);}
+
+  main{padding:64px 0 100px;}
+  .page-head{text-align:center;margin-bottom:48px;}
+  .page-head .eyebrow{
+    font-style:italic;color:var(--sage);letter-spacing:0.14em;text-transform:uppercase;font-size:0.78rem;
+    display:block;margin-bottom:10px;
+  }
+  .page-head h1{font-size:clamp(2rem,4vw,2.8rem);}
+
+  .cart-list{list-style:none;margin:0 0 40px;padding:0;border-top:1px solid rgba(176,141,87,0.3);}
+  .cart-item{
+    display:flex;align-items:center;gap:20px;padding:22px 0;
+    border-bottom:1px solid rgba(176,141,87,0.3);
+  }
+  .cart-item .thumb{
+    width:64px;height:64px;border-radius:3px;flex-shrink:0;
+    background:linear-gradient(135deg, var(--blush) 0%, var(--ivory-deep) 60%, var(--gold-light) 100%);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .cart-item .thumb svg{width:28px;height:28px;stroke:var(--burgundy);fill:none;stroke-width:1.4;}
+  .cart-item .info{flex:1;min-width:0;}
+  .cart-item .info h3{font-size:1.2rem;margin-bottom:4px;}
+  .cart-item .info .unit-price{font-size:0.85rem;color:var(--ink-soft);}
+  .qty-control{display:flex;align-items:center;gap:10px;}
+  .qty-control button{
+    width:30px;height:30px;border-radius:50%;border:1px solid var(--gold);
+    background:var(--ivory);color:var(--burgundy);font-size:1rem;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    transition:background .2s ease;
+  }
+  .qty-control button:hover{background:var(--blush);}
+  .qty-control span{min-width:20px;text-align:center;font-family:'Lora',serif;}
+  .line-total{width:100px;text-align:right;font-family:'Lora',serif;font-weight:500;color:var(--gold-deep);}
+  .remove-btn{
+    background:none;border:none;color:var(--ink-soft);cursor:pointer;
+    font-size:0.78rem;text-decoration:underline;text-underline-offset:2px;
+    margin-left:6px;
+  }
+  .remove-btn:hover{color:var(--burgundy);}
+
+  .empty-state{
+    text-align:center;padding:60px 20px;
+    background:var(--ivory-deep);border:1px solid rgba(176,141,87,0.3);border-radius:4px;
+  }
+  .empty-state svg{width:56px;height:56px;stroke:var(--gold);fill:none;stroke-width:1.2;margin-bottom:18px;}
+  .empty-state p{color:var(--ink-soft);margin-bottom:26px;}
+
+  .summary{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:22px 0;border-bottom:2px solid var(--burgundy);margin-bottom:34px;
+  }
+  .summary .label{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--burgundy);}
+  .summary .amount{font-family:'Cormorant Garamond',serif;font-size:1.8rem;color:var(--gold-deep);font-weight:600;}
+
+  .checkout-note{
+    background:var(--blush);border-left:3px solid var(--burgundy);
+    padding:16px 20px;font-size:0.88rem;color:var(--ink);border-radius:0 3px 3px 0;
+    margin-bottom:30px;
+  }
+
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;justify-content:center;
+    padding:16px 30px;border-radius:2px;width:100%;
+    text-decoration:none;font-family:'Lora',serif;font-size:0.92rem;
+    letter-spacing:0.05em;text-transform:uppercase;border:none;cursor:pointer;
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-whatsapp{background:#3F7A4F;color:#fff;box-shadow:var(--shadow);}
+  .btn-whatsapp:hover{box-shadow:0 16px 34px rgba(63,122,79,0.3);}
+  .btn-whatsapp svg{width:20px;height:20px;fill:#fff;}
+  .btn-outline{
+    border:1px solid var(--gold-deep);color:var(--gold-deep);background:transparent;
+    margin-top:14px;
+  }
+  .btn-outline:hover{background:var(--gold-deep);color:var(--ivory);}
+
+  .suvena-toast{
+    position:fixed;bottom:30px;right:26px;z-index:70;
+    background:var(--ink);color:var(--ivory-deep);
+    padding:12px 20px;border-radius:3px;font-size:0.85rem;
+    font-family:'Lora',serif;box-shadow:var(--shadow);
+    opacity:0;transform:translateY(10px);pointer-events:none;
+    transition:opacity .25s ease, transform .25s ease;
+  }
+  .suvena-toast.show{opacity:1;transform:translateY(0);}
+
+  footer{
+    background:var(--ink);color:var(--ivory-deep);padding:36px 0;text-align:center;
+  }
+  footer .brand-mark{font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--gold-light);margin-bottom:8px;}
+  footer p{font-size:0.8rem;color:#B9AD9C;margin:0;}
+
+  @media (max-width:560px){
+    .cart-item{flex-wrap:wrap;}
+    .line-total{width:auto;margin-left:auto;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a class="brand" href="index.html">
+      <img src="images/suvena-logo.png" alt="Suvéna logo">
+    </a>
+    <a class="back-link" href="index.html">&larr; Continue Browsing</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="page-head">
+      <span class="eyebrow">Review your selection</span>
+      <h1>Your Cart</h1>
+    </div>
+
+    <div id="cartContainer"></div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="brand-mark">Suvéna</div>
+    <p>Custom gift bouquets & hampers · Pune, Maharashtra</p>
+  </div>
+</footer>
+
+<script src="js/cart.js"></script>
+<script>
+  function renderCart() {
+    const container = document.getElementById('cartContainer');
+    const cart = getCart();
+
+    if (cart.length === 0) {
+      container.innerHTML = `
+        <div class="empty-state">
+          <svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 12.4a2 2 0 0 0 2 1.6h7.2a2 2 0 0 0 2-1.6L20 8H6"/></svg>
+          <h3>Your cart is empty</h3>
+          <p>Browse the gallery and add a bouquet or hamper to get started.</p>
+          <a class="btn btn-whatsapp" style="background:var(--burgundy);max-width:260px;margin:0 auto;" href="index.html#gallery">Browse Gallery</a>
+        </div>`;
+      return;
+    }
+
+    let itemsHtml = '<ul class="cart-list">';
+    cart.forEach(item => {
+      itemsHtml += `
+        <li class="cart-item">
+          <div class="thumb">
+            <svg viewBox="0 0 24 24"><path d="M12 22V10M12 10C12 6 9 4 6 5c-1 3 1 6 6 5zM12 10c0-4 3-6 6-5 1 3-1 6-6 5z"/><circle cx="12" cy="7" r="2.4"/></svg>
+          </div>
+          <div class="info">
+            <h3>${item.name}</h3>
+            <span class="unit-price">${formatRupees(item.price)} each</span>
+          </div>
+          <div class="qty-control">
+            <button onclick="changeQty('${item.id}', ${item.qty - 1})" aria-label="Decrease quantity">&minus;</button>
+            <span>${item.qty}</span>
+            <button onclick="changeQty('${item.id}', ${item.qty + 1})" aria-label="Increase quantity">&#43;</button>
+          </div>
+          <div class="line-total">${formatRupees(item.price * item.qty)}</div>
+          <button class="remove-btn" onclick="removeItem('${item.id}')">Remove</button>
+        </li>`;
+    });
+    itemsHtml += '</ul>';
+
+    const total = cartTotal(cart);
+
+    container.innerHTML = `
+      ${itemsHtml}
+      <div class="summary">
+        <span class="label">Estimated Total</span>
+        <span class="amount">${formatRupees(total)}</span>
+      </div>
+      <div class="checkout-note">
+        Final pricing, customisation, and delivery charges will be confirmed with you over WhatsApp before the order is placed.
+      </div>
+      <a class="btn btn-whatsapp" id="sendOrderBtn" target="_blank" rel="noopener">
+        <svg viewBox="0 0 32 32"><path d="M16.001 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.258.594 4.376 1.63 6.212L3.2 28.8l6.77-1.598A12.74 12.74 0 0 0 16 28.8c7.06 0 12.8-5.74 12.8-12.8s-5.74-12.8-12.799-12.8zm0 23.28a10.42 10.42 0 0 1-5.31-1.45l-.38-.226-4.017.949.95-3.897-.248-.4a10.44 10.44 0 0 1-1.596-5.556c0-5.782 4.7-10.48 10.48-10.48s10.48 4.7 10.48 10.48-4.699 10.58-10.36 10.58zm5.74-7.86c-.314-.157-1.855-.916-2.143-1.02-.288-.104-.497-.157-.706.157-.209.313-.81 1.02-.994 1.229-.183.209-.366.235-.68.078-.314-.157-1.325-.489-2.524-1.559-.933-.832-1.563-1.86-1.746-2.174-.183-.313-.02-.483.137-.64.14-.14.314-.365.47-.548.157-.183.209-.313.314-.522.104-.209.052-.392-.026-.549-.078-.157-.706-1.703-.968-2.332-.255-.612-.514-.53-.706-.54l-.601-.011c-.209 0-.549.078-.836.392-.288.313-1.098 1.073-1.098 2.618s1.124 3.037 1.28 3.246c.157.209 2.212 3.377 5.36 4.735.749.323 1.333.516 1.789.66.751.239 1.435.205 1.975.124.603-.09 1.855-.758 2.117-1.49.261-.732.261-1.36.183-1.49-.078-.13-.287-.209-.6-.365z"/></svg>
+        Send Order on WhatsApp
+      </a>
+      <a class="btn btn-outline" href="index.html#gallery">Add More Items</a>
+    `;
+
+    document.getElementById('sendOrderBtn').href = buildWhatsAppOrderLink(cart);
+  }
+
+  function changeQty(id, qty) {
+    if (qty < 1) {
+      removeItem(id);
+      return;
+    }
+    setQty(id, qty);
+    renderCart();
+  }
+
+  function removeItem(id) {
+    removeFromCart(id);
+    renderCart();
+  }
+
+  renderCart();
+</script>
+
+</body>
+</html>
